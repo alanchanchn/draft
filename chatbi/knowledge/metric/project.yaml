@@ -1,0 +1,215 @@
+# ============================================================
+# 项目主题 - 指标
+# 主表：smp.dms_techserviceform_t
+# ============================================================
+metrics:
+  - name: project_count
+    label: 项目数量
+    domain: project
+    aliases:
+      - 项目个数
+      - 项目数
+      - 项目数量
+      - 多少项目
+      - 有多少项目
+      - 项目有多少
+      - 有多少个项目
+      - 多少个项目
+      - 上线项目数
+      - 上线项目数量
+      - 上线了多少项目
+      - 管理的项目数
+      - 管理的项目个数
+      - 项目管理个数
+      - 服务台项目数
+    description: 统计不同服务台项目的数量，可按多个业务时间字段过滤
+
+    sql_template: |
+      COUNT(DISTINCT {id_field})
+
+    id_field: tsfid
+
+    from: dms_techserviceform_t
+    table_alias: t
+
+    # 13 个时间口径。core_words 为口语锚点，aliases 为完整时间短语。
+    time_fields:
+      received:
+        field: recesfdate
+        label: 收到服务台日期
+        core_words:
+          - 收到服务台
+          - 服务台收到
+          - 收到需求
+        aliases:
+          - 收到服务台
+          - 服务台日期
+          - 收到日期
+
+      req_com_finished:
+        field: reqcomfinshdate
+        label: 需求确认完成日期
+        core_words:
+          - 需求确认完成
+          - 需求确认
+          - 需求完成
+        aliases:
+          - 需求确认完成
+          - 需求确认完成日期
+          - 需求确认时间
+
+      prod_start:
+        field: prodstartdate
+        label: 产品设计开始日期
+        core_words:
+          - 产品设计开始
+          - 设计开始
+          - 进入设计
+          - 开始设计
+        aliases:
+          - 产品设计开始
+          - 设计开始
+
+      prod_finished:
+        field: prodfinshdate
+        label: 产品设计完成时间
+        core_words:
+          - 产品设计完成
+          - 设计完成
+          - 设计结束
+        aliases:
+          - 产品设计完成
+          - 设计完成
+
+      ui_start:
+        field: uistartdate
+        label: UI开始日期
+        core_words:
+          - UI设计开始
+          - UI开始
+          - 界面设计开始
+          - 开始UI
+        aliases:
+          - UI开始
+          - 界面设计开始
+
+      ui_finished:
+        field: uifinishdate
+        label: UI完成日期
+        core_words:
+          - UI设计完成
+          - UI完成
+          - 界面设计完成
+        aliases:
+          - UI完成
+          - 界面设计完成
+
+      tech_start:
+        field: techstartdate
+        label: 技术开发开始日期
+        core_words:
+          - 技术开发开始
+          - 开发开始
+          - 进入开发
+          - 开始开发
+        aliases:
+          - 开发开始
+          - 技术开发开始
+          - 进入开发
+
+      tech_finished:
+        field: techfinishdate
+        label: 技术开发完成时间
+        core_words:
+          - 技术开发完成
+          - 开发完成
+          - 开发结束
+        aliases:
+          - 开发完成
+          - 技术开发完成
+
+      testing_start:
+        field: testingstartdate
+        label: 系统测试开始日期
+        event_semantics: 项目曾进入测试阶段；只要求测试开始时间存在，不要求项目当前仍处于测试阶段。
+        presence_condition: "{alias}.testingstartdate IS NOT NULL AND {alias}.testingstartdate <> ''"
+        forbidden_conditions:
+          - 不得附加 testingfinishdate IS NULL 或 testingfinishdate = '' 条件。
+        core_words:
+          - 系统测试开始
+          - 测试开始
+          - 进入测试
+          - 开始测试
+        aliases:
+          - 测试开始
+          - 系统测试开始
+          - 进入测试
+
+      testing_finished:
+        field: testingfinishdate
+        label: 系统测试完成时间
+        core_words:
+          - 系统测试完成
+          - 测试完成
+          - 测试结束
+        aliases:
+          - 测试完成
+          - 系统测试完成
+
+      acceptance_start:
+        field: useraccestartdate
+        label: 用户验收开始日期
+        core_words:
+          - 用户验收开始
+          - 验收开始
+          - 进入验收
+          - 开始验收
+        aliases:
+          - 验收开始
+          - 用户验收开始
+          - 进入验收
+
+      acceptance_finished:
+        field: useraccefinishdate
+        label: 用户验收完成时间
+        core_words:
+          - 用户验收完成
+          - 验收完成
+          - 验收结束
+          - 交付
+        aliases:
+          - 验收完成
+          - 用户验收完成
+
+      created:
+        field: idate
+        label: 项目记录创建时间
+        core_words:
+          - 创建项目
+          - 项目创建
+          - 新建项目
+          - 项目新建
+        aliases:
+          - 创建时间
+          - 创建日期
+          - 项目创建时间
+          - 项目创建日期
+
+      issued:
+        field: issuedate
+        label: 投产上线时间
+        core_words:
+          - 投产上线
+          - 上线
+          - 投产
+          - 发布上线
+          - 发布
+        aliases:
+          - 上线时间
+          - 上线日期
+          - 投产时间
+          - 投产上线
+          - 投产日期
+
+    default_time_field: issued
+    default_where: []

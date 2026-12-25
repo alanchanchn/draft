@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatBI 智能图表</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script src="/static/js/chart-common.js"></script>
+  <script defer src="/static/js/conversation.js"></script>
+</head>
+<body>
+  <div class="chatbi-layout">
+    <aside class="conversation-sidebar">
+      <div class="conversation-brand">ChatBI <small>智能数据分析</small></div>
+      <button id="newSessionButton" type="button">＋ 新建会话</button>
+      <h2>历史会话</h2>
+      <div id="sessionList" class="session-list"><p>正在加载会话…</p></div>
+      <p class="session-note">会话上下文由服务端管理</p>
+    </aside>
+
+    <main class="container conversation-main">
+      <header class="page-header">
+        <h1>ChatBI 智能图表</h1>
+        <p class="question">输入自然语言问题，并在同一会话中连续追问、筛选、比较或调整图表。</p>
+        <div class="current-session-bar">
+          <span>当前会话：<strong id="currentSessionTitle">新会话</strong></span>
+          <button id="deleteSessionButton" type="button" class="secondary-button">删除会话</button>
+        </div>
+      </header>
+
+      <section class="panel conversation-panel">
+        <h2>对话历史</h2>
+        <div id="conversationHistory" class="conversation-history">
+          <p class="history-empty">请提出第一个数据问题，后续问题将自动关联本会话上下文。</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <form id="queryForm">
+          <label for="questionInput">查询问题</label>
+          <textarea id="questionInput" rows="3" required maxlength="2000" placeholder="例如：统计每人项目管理的个数；然后只看张三"></textarea>
+          <div class="form-actions">
+            <label for="resultLimit">返回行数
+              <input id="resultLimit" type="number" min="1" max="1000" value="100" />
+            </label>
+            <button id="submitButton" type="submit">发送问题</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>处理进度</h2>
+        <p id="statusText">等待提交</p>
+        <ol id="progressList"></ol>
+      </section>
+
+      <section class="panel" id="chartPanel" hidden>
+        <h2 id="chartTitle">查询结果</h2>
+        <div id="chartContainer" class="chart-container"></div>
+        <div id="resultTableContainer" class="result-table-container"></div>
+      </section>
+      <section class="panel" id="analysisPanel" hidden>
+        <h2>查询结果分析</h2>
+        <div id="analysisText" class="analysis-content"></div>
+      </section>
+      <section class="panel" id="sqlPanel" hidden>
+        <h2>执行 SQL</h2>
+        <pre id="sqlText" class="sql-content"></pre>
+      </section>
+      <div id="errorPanel" class="notice error" hidden></div>
+    </main>
+  </div>
+</body>
+</html>

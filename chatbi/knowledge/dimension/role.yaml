@@ -1,0 +1,28 @@
+# ============================================================
+# 用户主题 - 角色维度
+# 主表：bfpms_prod.sys_role
+# ============================================================
+dimensions:
+  - name: role
+    domain: user
+    label: 角色
+    aliases:
+      - 职位
+      - 用户角色
+      - 角色类型
+    description: 系统角色
+    field: role_id
+    table: sys_role
+    table_alias: r
+    value_source:
+      database: bfpms_prod
+      table: sys_role
+      id_field: role_id
+      name_field: role_name
+      where: "del_flag = '0'"
+    select_fields:
+      - "{alias}.role_id"
+      - "{alias}.role_name"
+    group_by_fields:
+      - "{alias}.role_id"
+      - "{alias}.role_name"

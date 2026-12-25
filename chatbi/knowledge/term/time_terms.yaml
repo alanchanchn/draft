@@ -1,0 +1,89 @@
+# ============================================================
+# 时间语义：业务时间字段映射 + 相对时间范围
+# terms[].maps_to 对应 metric/project.yaml 的 time_fields 键。
+# relative_time_terms 只负责将相对时间表达转换为 [start, end) 日期区间。
+# ============================================================
+terms:
+  - term: 收到服务台
+    synonyms: [服务台日期, 收到日期, 接收日期, 接收, 接收项目, 项目接收, 最近接收, 服务台收到, 收到需求]
+    maps_to: received
+  - term: 项目创建
+    synonyms: [创建, 创建项目, 项目创建时间, 创建时间, 创建日期, 新建项目, 项目新建]
+    maps_to: created
+  - term: 需求确认
+    synonyms: [需求确认完成, 需求确认时间, 需求完成]
+    maps_to: req_com_finished
+  - term: 产品设计开始
+    synonyms: [设计开始, 进入产品设计, 进入设计, 开始设计]
+    maps_to: prod_start
+  - term: 产品设计完成
+    synonyms: [设计完成, 设计结束]
+    maps_to: prod_finished
+  - term: UI开始
+    synonyms: [UI设计开始, 界面设计开始, 进入UI, 开始UI]
+    maps_to: ui_start
+  - term: UI完成
+    synonyms: [UI设计完成, 界面设计完成]
+    maps_to: ui_finished
+  - term: 进入开发
+    synonyms: [开发开始, 技术开发开始, 开始开发]
+    maps_to: tech_start
+  - term: 开发完成
+    synonyms: [技术开发完成, 开发结束]
+    maps_to: tech_finished
+  - term: 进入测试
+    synonyms: [测试开始, 系统测试开始, 开始测试]
+    maps_to: testing_start
+  - term: 测试完成
+    synonyms: [系统测试完成, 测试结束]
+    maps_to: testing_finished
+  - term: 进入验收
+    synonyms: [验收开始, 用户验收开始, 开始验收]
+    maps_to: acceptance_start
+  - term: 验收完成
+    synonyms: [用户验收完成, 验收结束]
+    maps_to: acceptance_finished
+  - term: 上线
+    synonyms: [投产, 投产上线, 上线日期, 上线时间, 发布, 发布上线, 投产时间, 投产日期]
+    maps_to: issued
+
+relative_time_terms:
+  - name: current_month
+    label: 本月
+    aliases: [这个月, 当前月]
+    period: current_month
+  - name: last_month
+    label: 最近一个月
+    aliases: [近一个月, 最近1个月, 近1个月]
+    period: rolling_months
+    value: 1
+  - name: last_3_months
+    label: 最近三个月
+    aliases: [近三个月, 最近3个月, 近3个月]
+    period: rolling_months
+    value: 3
+  - name: last_30_days
+    label: 最近30天
+    aliases: [近30天, 最近30日, 过去30天]
+    period: rolling_days
+    value: 30
+  - name: current_quarter
+    label: 本季度
+    aliases: [这个季度, 当前季度]
+    period: current_quarter
+  - name: previous_quarter
+    label: 上季度
+    aliases: [上一季度, 前一个季度]
+    period: previous_quarter
+  - name: current_year
+    label: 今年
+    aliases: [本年度, 当前年度]
+    period: current_year
+  - name: previous_year
+    label: 去年
+    aliases: [上一年度, 上一整年]
+    period: previous_year
+  - name: year_to_date
+    label: 今年以来
+    aliases: [本年至今, 截至目前今年]
+    period: year_to_date

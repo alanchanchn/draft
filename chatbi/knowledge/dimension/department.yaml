@@ -1,0 +1,42 @@
+# ============================================================
+# 项目主题 - 部门维度
+# 项目表：smp.dms_techserviceform_t（t）
+# 部门关联：t.applydept_id = d.department_id
+# ============================================================
+dimensions:
+  - name: department
+    domain: project
+    label: 部门
+    aliases:
+      - 部门
+      - 组织
+      - 科室
+      - 各单位
+      - 各部门
+      - 所属部门
+      - 所在部门
+    description: 项目的申请/需求部门；通过项目表 applydept_id 关联部门表，不代表系统用户所属部门。
+    field: department_id
+    table: dms_department_t
+    table_alias: d
+    relationship:
+      left_table: dms_techserviceform_t
+      left_alias: t
+      left_field: applydept_id
+      right_table: dms_department_t
+      right_alias: d
+      right_field: department_id
+      join_type: LEFT JOIN
+    entity_resolution: true
+    value_source:
+      database: smp
+      table: dms_department_t
+      id_field: department_id
+      name_field: department_name
+      where: "delete_flag = '0'"
+    select_fields:
+      - "{alias}.department_id"
+      - "{alias}.department_name"
+    group_by_fields:
+      - "{alias}.department_id"
+      - "{alias}.department_name"

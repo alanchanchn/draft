@@ -1,0 +1,165 @@
+# ============================================================
+# 项目主题 - 项目相关角色维度
+# 主表：smp.dms_techserviceform_t
+# 每个角色独立声明；显示表 alias 各不相同，避免同一 SQL 内多角色 JOIN 冲突
+# ============================================================
+dimensions:
+  # ---------------- 项目经理 ----------------
+  - name: project_manager
+    domain: project
+    label: 项目经理
+    aliases:
+      - PM
+      - pm
+      - 项目负责人
+      - 项目角色
+      - 项目负责经理
+    description: 项目的负责经理
+    field: pm_id
+    table: dms_techserviceform_t
+    table_alias: t
+    display:
+      table: dms_user_t
+      table_alias: upm
+      field: user_name
+      join_on: "{alias}.pm_id = upm.user_id"
+    value_source:
+      database: smp
+      table: dms_user_t
+      id_field: user_id
+      name_field: user_name
+      where: null
+    select_fields:
+      - "{alias}.pm_id"
+      - "upm.user_name"
+    group_by_fields:
+      - "{alias}.pm_id"
+      - "upm.user_name"
+
+  # ---------------- 产品经理 ----------------
+  - name: product_manager
+    domain: project
+    label: 产品经理
+    aliases:
+      - 产品负责人
+      - 项目角色
+      - 产品负责经理
+      - PD
+      - pd
+    description: 项目的产品经理
+    field: prodm_id
+    table: dms_techserviceform_t
+    table_alias: t
+    display:
+      table: dms_user_t
+      table_alias: upr
+      field: user_name
+      join_on: "{alias}.prodm_id = upr.user_id"
+    value_source:
+      database: smp
+      table: dms_user_t
+      id_field: user_id
+      name_field: user_name
+      where: null
+    select_fields:
+      - "{alias}.prodm_id"
+      - "upr.user_name"
+    group_by_fields:
+      - "{alias}.prodm_id"
+      - "upr.user_name"
+
+  # ---------------- 测试经理 ----------------
+  - name: test_manager
+    domain: project
+    label: 测试经理
+    aliases:
+      - 测试负责人
+      - 项目角色
+      - 测试负责经理
+      - TM
+      - tm
+    description: 项目的测试经理
+    field: tm_id
+    table: dms_techserviceform_t
+    table_alias: t
+    display:
+      table: dms_user_t
+      table_alias: utm
+      field: user_name
+      join_on: "{alias}.tm_id = utm.user_id"
+    value_source:
+      database: smp
+      table: dms_user_t
+      id_field: user_id
+      name_field: user_name
+      where: null
+    select_fields:
+      - "{alias}.tm_id"
+      - "utm.user_name"
+    group_by_fields:
+      - "{alias}.tm_id"
+      - "utm.user_name"
+
+  # ---------------- UI 经理 ----------------
+  - name: ui_manager
+    domain: project
+    label: UI经理
+    aliases:
+      - UI负责人
+      - 项目角色
+      - 界面设计负责人
+      - UI设计经理
+    description: 项目的 UI 经理
+    field: ui_id
+    table: dms_techserviceform_t
+    table_alias: t
+    display:
+      table: dms_user_t
+      table_alias: uui
+      field: user_name
+      join_on: "{alias}.ui_id = uui.user_id"
+    value_source:
+      database: smp
+      table: dms_user_t
+      id_field: user_id
+      name_field: user_name
+      where: null
+    select_fields:
+      - "{alias}.ui_id"
+      - "uui.user_name"
+    group_by_fields:
+      - "{alias}.ui_id"
+      - "uui.user_name"
+
+  # ---------------- 需求分析人员 ----------------
+  - name: requirement_analyst
+    domain: project
+    label: 需求分析
+    aliases:
+      - 需求分析人员
+      - 项目角色
+      - 需求分析师
+      - 需求负责人
+      - RA
+      - ra
+    description: 项目的需求分析人员
+    field: ra_id
+    table: dms_techserviceform_t
+    table_alias: t
+    display:
+      table: dms_user_t
+      table_alias: ura
+      field: user_name
+      join_on: "{alias}.ra_id = ura.user_id"
+    value_source:
+      database: smp
+      table: dms_user_t
+      id_field: user_id
+      name_field: user_name
+      where: null
+    select_fields:
+      - "{alias}.ra_id"
+      - "ura.user_name"
+    group_by_fields:
+      - "{alias}.ra_id"
+      - "ura.user_name"

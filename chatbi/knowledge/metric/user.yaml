@@ -1,0 +1,32 @@
+# ============================================================
+# 用户主题 - 指标
+# 主表：bfpms_prod.sys_user
+# ============================================================
+metrics:
+  - name: user_count
+    label: 用户数量
+    domain: user
+    aliases:
+      - 人员数量
+      - 员工数
+      - 用户数
+      - 人员数
+      - 系统用户数
+      - 有效用户数
+      - 用户数量
+      - 有效用户数量
+      - 用户有多少
+      - 有多少用户
+      - 多少用户
+      - 当前有多少用户
+      - 当前用户数量
+      - 有效用户有多少
+      - 用户分别有多少
+    description: 统计有效用户数量，用户与角色关联时按用户 ID 去重
+    sql_template: |
+      COUNT(DISTINCT {id_field})
+    from: sys_user
+    table_alias: u
+    id_field: user_id
+    default_where:
+      - "u.del_flag = '0'"
